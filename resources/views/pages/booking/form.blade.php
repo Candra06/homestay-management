@@ -661,7 +661,7 @@
                 // Terapkan min date untuk check_in
                 let today = new Date().toISOString().split('T')[0];
                 let role = "{{ Auth::user()->roles->code }}";
-                if (['ADMIN', 'SUPERADMIN'].includes(role)) {
+                if (['ADMIN', 'SUPERADMIN', 'FRONT_OFFICE'].includes(role)) {
                     $clone.find('.check_in').attr('min', today);
                 }
 
@@ -780,7 +780,7 @@
         $(document).ready(function() {
             let today = new Date().toISOString().split('T')[0];
             let role = "{{ Auth::user()->roles->code }}";
-            if (['ADMIN', 'SUPERADMIN'].includes(role)) {
+            if (['ADMIN', 'SUPERADMIN', 'FRONT_OFFICE'].includes(role)) {
                 $('.check_in').attr('min', today);
             }
 

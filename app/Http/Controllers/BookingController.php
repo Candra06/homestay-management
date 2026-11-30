@@ -1089,7 +1089,6 @@ class BookingController extends Controller
             return redirect()->back()->with('success', 'Pembayaran berhasil ditambahkan');
         } catch (\Throwable $th) {
             DB::rollback();
-            throw $th;
 
             return redirect()->back()->with('error', 'Pembayaran gagal ditambahkan : '.$th->getMessage());
         }
