@@ -779,14 +779,14 @@
 
         $(document).ready(function() {
             let today = new Date().toISOString().split('T')[0];
-            let role = "{{ Auth::user()->roles->code }}";
-            if (['ADMIN', 'SUPERADMIN', 'FRONT_OFFICE'].includes(role)) {
-                $('.check_in').attr('min', today);
-            }
+            // let role = "{{ Auth::user()->roles->code }}";
+            // if (['ADMIN', 'SUPERADMIN', 'FRONT_OFFICE'].includes(role)) {
+            //     $('.check_in').attr('min', today);
+            // }
 
             $(document).on('click', '.btn-add', function() {
                 let $lastCard = $('#room-container > .card-room').last();
-                $lastCard.find('.check_in').attr('min', today);
+                // $lastCard.find('.check_in').attr('min', today);
             });
         });
 
